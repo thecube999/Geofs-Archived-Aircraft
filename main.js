@@ -7,10 +7,10 @@
   const flota = {
     "1":  { name: "Piper Cub", dir: "cub", img: "cub.png" },
     "3":  { name: "Alphajet PAF", dir: "alphajet", img: "alphajet.png" },
+    "10": { name: "Airbus A380", dir: "a380", img: "a380.png" },
     "16": { name: "Douglas DC-3", dir: "dc3", img: "dc3.png" },
     "17": { name: "McDonnell Douglas MD-11", dir: "md11", img: "md11.png" },
     "18": { name: "Sukhoi Su-35", dir: "su35", img: "su35.png" },
-    "19": { name: "Airbus A380", dir: "a380", img: "a380.png" },
     "20": { name: "Concorde", dir: "concorde", img: "concorde.png" },
     "21": { name: "Zlin Z-50", dir: "zlin", img: "zlin.png" },
     "22": { name: "Cessna 152", dir: "cessna", img: "c152.png" },
@@ -36,16 +36,17 @@
 
   const mapUrl = (u) => {
     if (typeof u !== "string") return null;
-    if (u.includes("models/aircraft/parts/")) {
-      return repo + "parts/" + u.split("models/aircraft/parts/")[1];
+    const norm = u.replace(/\|/g, "/");
+    if (norm.includes("models/aircraft/parts/")) {
+      return repo + "parts/" + norm.split("models/aircraft/parts/")[1];
     }
     for (const i of Object.values(flota)) {
       const r = i.r || i.dir;
-      if (u.includes("models/aircraft/" + r + "/")) {
-        return repo + i.dir + "/" + u.split("models/aircraft/" + r + "/")[1];
+      if (norm.includes("models/aircraft/" + r + "/")) {
+        return repo + i.dir + "/" + norm.split("models/aircraft/" + r + "/")[1];
       }
-      if (u.includes("models/aircraft/" + i.dir + "/")) {
-        return repo + i.dir + "/" + u.split("models/aircraft/" + i.dir + "/")[1];
+      if (norm.includes("models/aircraft/" + i.dir + "/")) {
+        return repo + i.dir + "/" + norm.split("models/aircraft/" + i.dir + "/")[1];
       }
     }
     return null;
